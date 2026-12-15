@@ -42,7 +42,8 @@ Abrir esta carpeta en VS Code, crear el entorno virtual y activar el intérprete
 
 - [Arquitectura](docs/architecture.md)
 - [Datos y evaluación](docs/data-and-evaluation.md)
-- [Plan de desarrollo](docs/roadmap.md)`n- [Alcance MVP: conversación cotidiana](docs/mvp-scope-conversation.md)
+- [Plan de desarrollo](docs/roadmap.md)
+- [Alcance MVP: conversación cotidiana](docs/mvp-scope-conversation.md)
 - [Estructura del proyecto](docs/project-structure.md)
 - [Contribución](CONTRIBUTING.md)
 - [Decisión de arquitectura 0001](docs/adr/0001-local-first.md)
@@ -59,5 +60,6 @@ No subir a GitHub datos personales, grabaciones, landmarks identificables, model
 ## Licencia
 
 Pendiente de acordar con las personas mantenedoras y la comunidad participante.
+
 
 
