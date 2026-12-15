@@ -1,1 +1,3 @@
-# Configuración`r`nVocabularios y parámetros no sensibles versionables. Nunca guardar credenciales.
+# Configuración
+
+Vocabularios y parámetros no sensibles versionables. Nunca guardar credenciales.

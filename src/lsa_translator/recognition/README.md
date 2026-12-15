@@ -1,1 +1,3 @@
-# recognition`r`nModelos temporales, inferencia, umbrales calibrados y abstención.
+# recognition
+
+Modelos temporales, inferencia, umbrales calibrados y abstención.

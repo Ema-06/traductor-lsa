@@ -23,7 +23,7 @@ src/lsa_translator/  aplicación Python por módulos
   speech/            síntesis local de voz
   ui/                interfaz de escritorio
 configs/              configuración y vocabulario de ejemplo
- data/                 documentación local de datos (videos excluidos de Git)
+data/                 documentación local de datos (videos excluidos de Git)
 models/                metadatos de modelos (pesos excluidos de Git)
 scripts/               comandos reproducibles
  tests/                espacio reservado para pruebas sin clips personales
@@ -59,3 +59,4 @@ No subir a GitHub datos personales, grabaciones, landmarks identificables, model
 ## Licencia
 
 Pendiente de acordar con las personas mantenedoras y la comunidad participante.
+
