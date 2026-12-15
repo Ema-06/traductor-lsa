@@ -2,7 +2,7 @@
 
 Prototipo local para reconocer un alcance acotado de Lengua de Señas Argentina (LSA) desde una cámara web, mostrar un texto editable y reproducir voz solo cuando la persona lo confirma.
 
-> Estado: etapa de diseño y estructura inicial. Todavía no reconoce señas. No reemplaza intérpretes ni debe usarse como único canal en situaciones médicas, legales, de emergencia o consentimiento.
+> Estado: estructura inicial y propuesta de 12 intenciones cotidianas, pendiente de revisión por personas signantes. Todavía no reconoce señas. No reemplaza intérpretes ni debe usarse como único canal en situaciones médicas, legales, de emergencia o consentimiento.
 
 ## Principios
 
@@ -26,7 +26,7 @@ configs/              configuración y vocabulario de ejemplo
 data/                 documentación local de datos (videos excluidos de Git)
 models/                metadatos de modelos (pesos excluidos de Git)
 scripts/               comandos reproducibles
- tests/                espacio reservado para pruebas sin clips personales
+tests/                 espacio reservado para pruebas sin clips personales
 docs/                  arquitectura, datos, evaluación y hoja de ruta
 .github/               plantillas de issues y pull requests
 .vscode/               ajustes recomendados del editor
@@ -60,6 +60,7 @@ No subir a GitHub datos personales, grabaciones, landmarks identificables, model
 ## Licencia
 
 Pendiente de acordar con las personas mantenedoras y la comunidad participante.
+
 
 
 
