@@ -8,7 +8,7 @@ El repositorio separa la captura, la visión, el reconocimiento, la traducción,
 ├── .vscode/                  configuración opcional del editor
 ├── configs/                  vocabulario de ejemplo y parámetros
 ├── data/                     solo documentación; datos locales ignorados
-├── docs/                     arquitectura, datos, roadmap y ADRs
+├── docs/                     arquitectura, datos, roadmap, revisión y ADRs
 ├── models/                   documentación; pesos locales ignorados
 ├── scripts/                  tareas reproducibles
 ├── src/lsa_translator/
@@ -23,3 +23,4 @@ El repositorio separa la captura, la visión, el reconocimiento, la traducción,
 ```
 
 Las decisiones de tecnología, privacidad y flujo de datos están en [architecture.md](architecture.md). La estructura se puede ajustar en cuanto el prototipo de cámara y las decisiones de producto lo requieran.
+

@@ -15,6 +15,11 @@ Explorar un traductor asistivo local para intercambios breves entre una persona 
 
 Estos textos son ejemplos provisorios en español rioplatense, no equivalencias oficiales de LSA. Una misma intención puede expresarse de distintas maneras en LSA, y el sentido depende del contexto, marcadores no manuales y variación regional. Personas signantes y asesoría lingüística deben acordar las formas, variantes, anotación y texto de salida antes de recolectar datos etiquetados.
 
+## Candidatos del documento de referencia
+
+La referencia compartida sugiere explorar diez conceptos: HOLA, GRACIAS, POR FAVOR, SÍ, NO, AYUDA, AGUA, COMER, BIEN y MAL. Son candidatos para conversar con personas signantes; no son todavía etiquetas ni señas aprobadas. La lista actual de doce frases en `configs/mvp-intents.proposal.yaml` es una propuesta distinta, a nivel de intención/frase.
+
+Conviene separar dos hitos: (a) una demo técnica de reconocimiento de una seña aislada que entrega una palabra y (b) el objetivo de traducir expresiones/frases cotidianas. El hito (a) puede validar cámara, landmarks y clasificación; no debe presentarse como traducción conversacional. No se recolectará un corpus ni se fijará el número de muestras por clase hasta decidir qué lista priorizar y validarla con la comunidad LSA.
 ## Fuera de alcance de esta iteración
 
 - Traducción libre de cualquier conversación.
@@ -37,3 +42,4 @@ Estos textos son ejemplos provisorios en español rioplatense, no equivalencias 
 - ¿El prototipo será de conversación general cara a cara o primero una situación concreta (por ejemplo, presentarse, pedir aclaraciones, interacción en un comercio)?
 - ¿Qué frase o interacción te importa que funcione primero?
 - ¿Quiénes pueden ayudar a revisar las formas LSA y las variantes?
+

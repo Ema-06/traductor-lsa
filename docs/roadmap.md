@@ -1,30 +1,31 @@
 # Hoja de ruta
 
-Las duraciones son estimaciones de planificación, no promesas. Un equipo mínimo requiere desarrollo, visión/ML, diseño de interacción, asesoría lingüística LSA y participantes signantes. La consulta y validación comunitaria es trabajo central, no una etapa final.
+Las duraciones son estimaciones, no promesas. El orden toma de la referencia compartida el avance por hitos verificables, y agrega las revisiones lingüísticas, privacidad y evaluación específicas del proyecto. La participación de personas signantes es trabajo central desde la definición, no una etapa final.
 
 | Etapa | Entregables | Criterio de salida |
 |---|---|---|
-| 0. Alianzas y definición (2–4 semanas) | Comité asesor signante, problema y dominio MVP, política de consentimiento y privacidad, evaluación de permisos de datasets | Alcance revisado por personas signantes; autorización de datos clara; vocabulario y usuarios objetivo acordados |
-| 1. Prueba de cámara/UI (1–2 semanas) | Aplicación local que abre/cierra webcam, muestra vista, pausa y texto de prueba; logging apagado | Funciona en equipos objetivo y no graba ni transmite frames |
-| 2. Baseline aislado (2–4 semanas) | Pipeline reproducible con LSA64; landmarks, TCN/BiLSTM, split por persona, benchmark | Baseline y matriz de errores documentados; licencia revisada; no se confunde baseline con producto |
-| 3. Datos de MVP (4–8 semanas, según reclutamiento) | Corpus consentido de frases/dominio, anotaciones revisadas, manifiesto y splits | Representatividad, calidad y permisos aprobados por asesoría/community board |
-| 4. Prototipo integrado (3–5 semanas) | Inferencia local, abstención, editor de texto, confirmación y TTS manual | Flujo usable; errores inciertos se abstienen; corrección y cancelación de voz funcionan |
-| 5. Evaluación iterativa (3–6 semanas) | Pruebas con signantes nuevos, latencia, rendimiento, sesiones de feedback y correcciones | Criterios de calidad definidos previamente satisfechos o alcance reducido de forma transparente |
-| 6. Piloto (4–8 semanas) | Instaladores, documentación, soporte, política de datos, registro de versiones | Riesgos y fallos atendidos; participantes aprueban uso/representación; recuperación/desinstalación documentadas |
-| 7. Investigación continua | Secuencia continua LSA-T/propio corpus, modelos CTC/seq2seq, traducción y evaluación lingüística | Datos pareados/licenciados suficientes y mejora validada por signantes respecto del baseline |
+| 0. Alcance y consulta comunitaria | Dominio cotidiano, intenciones/candidatos priorizados, personas asesoras, política de consentimiento, revisión de permisos | Vocabulario y propósito revisados con signantes; permisos claros antes de grabar |
+| 1. Entorno y cámara | Entorno virtual, cámara webcam abre/pausa/cierra, vista previa local, tasa de cuadros visible, sin grabación | Captura estable en el equipo objetivo; se libera la cámara al pausar/cerrar; ningún frame sale del equipo |
+| 2. Landmarks | Visualización de manos con MediaPipe; luego prueba de pose/rostro; timestamps y representación temporal versionados | Demostración detecta articuladores disponibles; la documentación aclara que el detector de manos solo no traduce LSA |
+| 3. Baseline de reconocimiento aislado | Pipeline reproducible sobre un recurso LSA con permiso confirmado; baseline simple y matriz de errores; separación por participante | Métricas y restricciones documentadas; no se extrapola de señas aisladas a frases o conversación |
+| 4. Dataset del dominio | Candidatos lingüísticos acordados, protocolo de anotación/consentimiento accesible, muestra piloto y splits | Anotación revisada; diversidad y permisos suficientes; número de muestras decidido desde el piloto, no fijado de antemano |
+| 5. Prototipo de texto y voz | Inferencia local, control de repetición/abstención, editor de texto, confirmar y reproducir voz manualmente | Predicciones inciertas no se leen; salida corregible; historial solo temporal en memoria |
+| 6. Evaluación con signantes | Pruebas con personas no vistas, condiciones variadas, latencia, errores y feedback | Criterios fijados antes de evaluar; limitaciones y desempeño comunicados con transparencia |
+| 7. Piloto documentado | Paquete instalable, ayuda, límites, política de datos y modelo card | Aprobación de uso y representación por asesoría; proceso de soporte/retiro de datos documentado |
+| 8. Investigación de traducción continua | Corpus pareado y licenciado, alineación, modelos CTC/seq2seq, evaluación lingüística | Datos suficientes y mejora revisada por signantes; objetivo presentado como investigación, no como capacidad ya lograda |
 
-## Primer sprint sugerido
+## Primer incremento recomendado
 
-1. Crear issues para alcance, comité asesor, permisos de datos y prueba de cámara.
-2. Hacer una demo que abra cámara y mantenga indicador de captura con botón Pausar.
-3. Congelar el formato de landmarks y timestamps, no el modelo final.
-4. Reproducir una línea base sobre LSA64 solo tras revisar sus términos.
-5. Escribir protocolo de anotación y consentimiento antes de recopilar material propio.
+1. Confirmar que la computadora elegida y su cámara son las que se usarán para desarrollar.
+2. Crear un entorno virtual con una versión de Python soportada por OpenCV y MediaPipe en ese equipo.
+3. Implementar una vista previa que abra, pause y libere la cámara; no guardar fotogramas.
+4. Añadir MediaPipe Hand Landmarker como demo de visión, no como traductor.
+5. Medir CPU/latencia a la resolución real y recién entonces decidir si se agrega pose/rostro y cómo se ejecutará el modelo temporal.
 
 ## Definición de terminado por incremento
 
 - Criterio funcional reproducible y captura de pantalla/demo sin participantes identificables.
 - Métricas con splits por signante y condiciones; limitaciones comunicadas.
 - Sin secretos, videos privados, datos identificables ni modelos con licencia incierta en GitHub.
-- Revisado por al menos una persona signante/experta en LSA para cambios lingüísticos o de UX.
-- Issues cerrados o seguimiento registrado; versión de modelo y documentación actualizadas.
+- Revisado por personas signantes/asesoría LSA cuando cambien vocabulario, etiquetas, traducciones o UX lingüística.
+- Issues cerrados o seguimiento registrado; documentación y versión de modelo actualizadas.

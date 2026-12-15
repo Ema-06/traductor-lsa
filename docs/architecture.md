@@ -39,16 +39,16 @@ flowchart LR
 |---|---|---|
 | Interfaz y cámara | Solicitar permiso de cámara, vista previa, iniciar/detener, indicador de privacidad, texto editable y reproducción | Python + PySide6 para una app desktop simple; alternativa: React local con getUserMedia y servicio local. Elegir una sola tras prototipo de cámara |
 | Captura | Leer webcam a 20–30 fps, timestamp monotónico, resize controlado, cola acotada y descarte de frames atrasados | OpenCV; no persistir frames por defecto |
-| Landmarks | Estimar manos, pose y rostro para preservar movimiento y señales no manuales | MediaPipe Holistic o Tasks Vision; versionar modelo y configuración |
+| Landmarks | Estimar manos, pose y rostro para preservar movimiento y señales no manuales | MediaPipe Tasks: Hand Landmarker para el primer demo; evaluar pose y rostro antes de afirmar reconocimiento de LSA. Versionar cada modelo y configuración |
 | Preprocesamiento | Normalizar por escala y posición corporal, rellenar faltantes con máscara, conservar lateralidad, suavizado temporal moderado | NumPy; normalización relativa a hombros/torso, no coordenadas absolutas de pantalla |
 | Reconocedor | Clasificar ventanas de señas o emitir tokens/subunidades temporales | Baseline: TCN o BiLSTM sobre landmarks; comparar contra Transformer temporal. Para secuencia continua, encoder temporal + CTC como baseline de alineación; luego encoder-decoder si hay datos y validación lingüística suficientes |
 | Decodificador | Histeresis temporal, ventana de contexto, umbral calibrado, rechazo de baja confianza y control de repeticiones | Python; umbral calibrado en set de validación independiente, no un valor arbitrario |
 | Traducción | Convertir secuencias reconocidas a español legible preservando intención | En MVP: plantillas revisadas por LSA. Más adelante: modelo seq2seq entrenado con corpus pareado y evaluación por signantes; no usar LLM como autoridad lingüística |
 | Texto/voz | Mostrar candidato; permitir editar/confirmar; leer solo tras acción explícita | TTS local del sistema (Windows SAPI, macOS AVSpeechSynthesizer, Linux espeak-ng u otra voz local disponible) |
-| Modelo y vocabulario | Cargar artefactos versionados, esquema de etiquetas, metadatos de entrenamiento | PyTorch para entrenar; ONNX Runtime para inferencia CPU si el benchmark confirma equivalencia |
+| Modelo y vocabulario | Cargar artefactos versionados, esquema de etiquetas, metadatos de entrenamiento | Scikit-learn (Random Forest/SVM) como baseline aislado; luego comparar TCN/GRU/LSTM en un único framework temporal (borrador: PyTorch). ONNX Runtime solo si el benchmark confirma equivalencia |
 | Evaluación | Métricas por clase, signante y condición, matriz de confusión, latencia y tasa de abstención | pytest para unitarias; scripts Python reproducibles y reportes sin video público |
 
-**Stack sugerido para el primer prototipo:** Python 3.12, OpenCV, MediaPipe, NumPy, PyTorch, FastAPI/WebSocket si se separa interfaz e inferencia; PySide6 si se mantiene monolítico desktop. Empaquetado con PyInstaller/Briefcase. Fijar versiones en lockfile al implementar y comprobar compatibilidad de SO/modelos antes de elegir.
+**Stack por hitos:** Python, OpenCV y MediaPipe para cámara/landmarks; PySide6 para escritorio; NumPy para features. El entorno local observado usa Python 3.13.5. A la fecha de esta revisión existen wheels de MediaPipe 1.4.0 para Windows x86-64 y de TensorFlow 2.22.0 para CPython 3.13/Windows x86-64, pero todavía hay que instalar y validar las dependencias juntas en un entorno virtual. Scikit-learn sirve para el primer baseline; el framework temporal queda para una comparación posterior. La inferencia se planifica CPU-first. No instalar TensorFlow y PyTorch a la vez antes de necesitar la etapa de entrenamiento. Empaquetado con PyInstaller/Briefcase después de validar el prototipo.
 
 ## 5. Conexiones y contratos
 
@@ -123,3 +123,4 @@ Calibrar scores con validación (temperature scaling/isotonic si los datos lo pe
 - Sin analítica remota por defecto; crash reports sin frames, texto personal ni identificadores.
 - Servidor local limitado a loopback si existe; secreto aleatorio y cierre al salir.
 - Retención, eliminación, control de acceso y procedimiento de retiro documentados antes de invitar participantes.
+

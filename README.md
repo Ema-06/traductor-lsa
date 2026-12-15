@@ -45,6 +45,7 @@ Abrir esta carpeta en VS Code, crear el entorno virtual y activar el intérprete
 - [Plan de desarrollo](docs/roadmap.md)
 - [Alcance MVP: conversación cotidiana](docs/mvp-scope-conversation.md)
 - [Estructura del proyecto](docs/project-structure.md)
+- [Revisión de la estructura compartida](docs/reference-review.md)
 - [Contribución](CONTRIBUTING.md)
 - [Decisión de arquitectura 0001](docs/adr/0001-local-first.md)
 
@@ -53,6 +54,10 @@ Abrir esta carpeta en VS Code, crear el entorno virtual y activar el intérprete
 - [LSA64](https://facundoq.github.io/datasets/lsa64/): señas aisladas para baseline académico; no representa traducción general de conversaciones.
 - [LSA-T](https://midusi.github.io/lsa-t/): corpus continuo con subtítulos y keypoints; revisar permisos y condiciones antes de usar.
 
+## Marco lingüístico
+
+La [Ley 27.710](https://www.argentina.gob.ar/normativa/nacional/norma-383041/texto) reconoce la LSA como lengua natural y originaria, con gramática completa, compleja y distinta del castellano. El vocabulario y sus salidas requieren consulta con personas signantes y organizaciones representativas.
+
 ## Privacidad y seguridad
 
 No subir a GitHub datos personales, grabaciones, landmarks identificables, modelos entrenados sin revisión, secretos ni archivos `.env`. El consentimiento, los permisos/licencias y un proceso de retiro deben estar acordados antes de recolectar o publicar datos.
@@ -60,6 +65,7 @@ No subir a GitHub datos personales, grabaciones, landmarks identificables, model
 ## Licencia
 
 Pendiente de acordar con las personas mantenedoras y la comunidad participante.
+
 
 
 
