@@ -1,0 +1,69 @@
+version: 1
+language: es-AR
+scope: conversation-cotidiana
+status: propuesta_pendiente_de_revision_lsa
+notice: >-
+  IDs de intención y textos de salida provisorios. No representan señas,
+  glosas ni traducciones aprobadas. No entrenar modelos con este archivo
+  hasta que las formas LSA y las variantes se validen con personas signantes.
+intents:
+  - id: greeting.hello
+    category: saludo
+    spanish_output: "Hola."
+    lsa_forms: []
+    review_status: pendiente
+  - id: greeting.how_are_you
+    category: saludo
+    spanish_output: "¿Cómo estás?"
+    lsa_forms: []
+    review_status: pendiente
+  - id: response.i_am_well
+    category: respuesta
+    spanish_output: "Estoy bien."
+    lsa_forms: []
+    review_status: pendiente
+  - id: response.yes
+    category: respuesta
+    spanish_output: "Sí."
+    lsa_forms: []
+    review_status: pendiente
+  - id: response.no
+    category: respuesta
+    spanish_output: "No."
+    lsa_forms: []
+    review_status: pendiente
+  - id: clarification.i_did_not_understand
+    category: aclaracion
+    spanish_output: "No entendí."
+    lsa_forms: []
+    review_status: pendiente
+  - id: clarification.repeat_please
+    category: aclaracion
+    spanish_output: "¿Podés repetir, por favor?"
+    lsa_forms: []
+    review_status: pendiente
+  - id: clarification.more_slowly
+    category: aclaracion
+    spanish_output: "¿Podés hacerlo más despacio?"
+    lsa_forms: []
+    review_status: pendiente
+  - id: request.help
+    category: pedido
+    spanish_output: "Necesito ayuda."
+    lsa_forms: []
+    review_status: pendiente
+  - id: courtesy.thank_you
+    category: cortesia
+    spanish_output: "Gracias."
+    lsa_forms: []
+    review_status: pendiente
+  - id: closing.goodbye
+    category: despedida
+    spanish_output: "Hasta luego."
+    lsa_forms: []
+    review_status: pendiente
+  - id: request.wait
+    category: pedido
+    spanish_output: "¿Me esperás un momento?"
+    lsa_forms: []
+    review_status: pendiente
