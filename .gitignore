@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Local data and model artifacts (never commit participant data without explicit review)
+data/raw/**
+data/processed/**
+models/**
+!data/README.md
+!models/README.md
+*.mp4
+*.mov
+*.avi
+*.wav
+*.mp3
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.onnx
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/*.log
+
+# Local deliverables and scratch files
+outputs/
+work/
