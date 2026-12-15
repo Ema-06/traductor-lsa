@@ -43,3 +43,4 @@ Conviene separar dos hitos: (a) una demo técnica de reconocimiento de una seña
 - ¿Qué frase o interacción te importa que funcione primero?
 - ¿Quiénes pueden ayudar a revisar las formas LSA y las variantes?
 
+
