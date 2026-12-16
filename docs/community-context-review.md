@@ -33,7 +33,11 @@ Fuente: [Preguntas frecuentes de la CAS](https://cas.org.ar/prensa/preguntas-fre
 
 ## Próximo paso para encontrar colaboración
 
-La CAS mantiene un [directorio federal de asociaciones de personas Sordas y departamentos de LSA](https://cas.org.ar/movimiento-asociativo/), con búsqueda por provincia. Puede servir para identificar una organización cercana y preguntar por una colaboración remunerada, incluso remota. Todavía no se contactó a ninguna organización.
+En Mendoza, las fuentes públicas señalan a la Asociación de Sordos de Mendoza (ASM) y a GILSA, su grupo de instructores de LSA, como posibles vías comunitarias. La Facultad de Educación de la UNCuyo también ofrece cursos de LSA y cultura Sorda; su oferta 2026 ya finalizó. La CAS mantiene un [directorio federal de asociaciones de personas Sordas y departamentos de LSA](https://cas.org.ar/movimiento-asociativo/), con búsqueda por provincia.
+
+El [Boletín Oficial de Mendoza del 11 de diciembre de 2026](https://boe.mendoza.gov.ar/default/public/publico/verpdf/32735#page=59) publica una asamblea extraordinaria de ASM para el 18 de diciembre, con temas económicos e institucionales en el orden del día. Conviene confirmar con la CAS o la Facultad de Educación cuál es el canal apropiado y vigente antes de dirigirse a la asociación. Una [lista antigua de contactos de la CAS](https://www.cas.org.ar/old/asociaciones.html) está marcada por el propio sitio como material histórico sin validez actual.
+
+Todavía no se contactó a ninguna organización. Hay un [borrador de consulta](community-review-outreach.md) para solicitar orientación y revisión profesional remunerada, con condiciones a acordar antes de empezar.
 
 ## Lectura de estas fuentes
 
