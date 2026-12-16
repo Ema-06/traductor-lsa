@@ -47,7 +47,7 @@ python scripts/download_hand_landmarker.py
 lsa-vision-demo
 ```
 
-Si Windows usa otro índice para la cámara integrada, ejecútala con `lsa-vision-demo --camera-index 1` (o el índice detectado). La demo usa 640×480 y CPU como punto de partida; el rendimiento real se medirá en esta Lenovo.
+Si Windows usa otro índice para la cámara integrada, ejecútala con `lsa-vision-demo --camera-index 1` (o el índice detectado). En la Lenovo de desarrollo, el índice `0` abre la cámara virtual de Smart Connect y puede mostrar una imagen vacía; el índice `1` abre la cámara integrada y ya fue confirmado. La demo usa 640×480 y CPU como punto de partida; el rendimiento real se medirá en esta Lenovo.
 
 ## Documentación
 
