@@ -12,6 +12,10 @@ intents:
     mvp_priority: 1
     spanish_output: "Hola."
     lsa_forms: []
+    research_gloss_candidates:
+      - form: HOLA
+        source: https://feeye.uncuyo.edu.ar/web/lengua/dpto_ccias_lenguaje/Lengua_de_Senias_y_Taller_Interactivo.pdf
+        note: "Material didáctico alojado por UNCuyo; incluye hola en fórmulas de saludo. Validar forma, variantes y uso actual."
     review_status: pendiente
   - id: greeting.how_are_you
     category: saludo
@@ -42,12 +46,20 @@ intents:
     mvp_priority: 2
     spanish_output: "No entendí."
     lsa_forms: []
+    research_gloss_candidates:
+      - form: NO-ENTENDER
+        source: https://dialnet.unirioja.es/descarga/articulo/6895484.pdf
+        note: "Glosa documentada en un estudio cualitativo con entrevistas en LSA a tres personas Sordas de Río Negro; no valida por sí sola esta frase de uso cotidiano ni su forma regional."
     review_status: pendiente
   - id: clarification.repeat_please
     category: aclaracion
     mvp_priority: 3
     spanish_output: "¿Podés repetir, por favor?"
     lsa_forms: []
+    research_gloss_candidates:
+      - form: REPETIR / OTRA VEZ
+        source: https://www.malvinasargentinas.gob.ar/docs/biblioteca/gobierno/GOB_senas-introduccion-diccionario.pdf
+        note: "Entrada léxica del Diccionario de Lengua de Señas Argentina-Español; no determina cómo formular el pedido completo ni el orden con POR-FAVOR."
     review_status: pendiente
   - id: clarification.more_slowly
     category: aclaracion
