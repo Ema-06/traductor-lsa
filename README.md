@@ -49,6 +49,14 @@ lsa-vision-demo
 
 Si Windows usa otro índice para la cámara integrada, ejecútala con `lsa-vision-demo --camera-index 1` (o el índice detectado). En la Lenovo de desarrollo, el índice `0` abre la cámara virtual de Smart Connect y puede mostrar una imagen vacía; el índice `1` abre la cámara integrada y ya fue confirmado. La demo usa 640×480 y CPU como punto de partida; el rendimiento real se medirá en esta Lenovo.
 
+También está disponible una ventana de escritorio para iniciar/pausar la cámara y ver landmarks:
+
+```powershell
+lsa-prototype --camera-index 1
+```
+
+Esta ventana informa explícitamente que el reconocedor LSA todavía no está disponible. No muestra predicciones ni reproduce voz.
+
 ## Documentación
 
 - [Arquitectura](docs/architecture.md)

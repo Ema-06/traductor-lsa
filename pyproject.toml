@@ -19,6 +19,7 @@ vision = [
 
 [project.scripts]
 lsa-vision-demo = "lsa_translator.vision.hand_landmarker_demo:main"
+lsa-prototype = "lsa_translator.app.desktop_demo:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
