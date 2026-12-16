@@ -2,7 +2,7 @@
 
 Prototipo local para reconocer un alcance acotado de Lengua de Señas Argentina (LSA) desde una cámara web, mostrar un texto editable y reproducir voz solo cuando la persona lo confirma.
 
-> Estado: estructura inicial y propuesta de 12 intenciones cotidianas, pendiente de revisión por personas signantes. Todavía no reconoce señas. No reemplaza intérpretes ni debe usarse como único canal en situaciones médicas, legales, de emergencia o consentimiento.
+> Estado: tres de las 12 intenciones cotidianas están priorizadas para el primer alcance; selección, formas LSA y frases siguen pendientes de revisión por personas signantes. Todavía no reconoce señas. No reemplaza intérpretes ni debe usarse como único canal en situaciones médicas, legales, de emergencia o consentimiento.
 
 ## Principios
 

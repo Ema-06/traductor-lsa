@@ -9,61 +9,73 @@ notice: >-
 intents:
   - id: greeting.hello
     category: saludo
+    mvp_priority: 1
     spanish_output: "Hola."
     lsa_forms: []
     review_status: pendiente
   - id: greeting.how_are_you
     category: saludo
+    mvp_priority: null
     spanish_output: "¿Cómo estás?"
     lsa_forms: []
     review_status: pendiente
   - id: response.i_am_well
     category: respuesta
+    mvp_priority: null
     spanish_output: "Estoy bien."
     lsa_forms: []
     review_status: pendiente
   - id: response.yes
     category: respuesta
+    mvp_priority: null
     spanish_output: "Sí."
     lsa_forms: []
     review_status: pendiente
   - id: response.no
     category: respuesta
+    mvp_priority: null
     spanish_output: "No."
     lsa_forms: []
     review_status: pendiente
   - id: clarification.i_did_not_understand
     category: aclaracion
+    mvp_priority: 2
     spanish_output: "No entendí."
     lsa_forms: []
     review_status: pendiente
   - id: clarification.repeat_please
     category: aclaracion
+    mvp_priority: 3
     spanish_output: "¿Podés repetir, por favor?"
     lsa_forms: []
     review_status: pendiente
   - id: clarification.more_slowly
     category: aclaracion
+    mvp_priority: null
     spanish_output: "¿Podés hacerlo más despacio?"
     lsa_forms: []
     review_status: pendiente
   - id: request.help
     category: pedido
+    mvp_priority: null
     spanish_output: "Necesito ayuda."
     lsa_forms: []
     review_status: pendiente
   - id: courtesy.thank_you
     category: cortesia
+    mvp_priority: null
     spanish_output: "Gracias."
     lsa_forms: []
     review_status: pendiente
   - id: closing.goodbye
     category: despedida
+    mvp_priority: null
     spanish_output: "Hasta luego."
     lsa_forms: []
     review_status: pendiente
   - id: request.wait
     category: pedido
+    mvp_priority: null
     spanish_output: "¿Me esperás un momento?"
     lsa_forms: []
     review_status: pendiente
