@@ -55,7 +55,9 @@ También está disponible una ventana de escritorio para iniciar/pausar la cáma
 lsa-prototype --camera-index 1
 ```
 
-Esta ventana informa explícitamente que el reconocedor LSA todavía no está disponible. No muestra predicciones ni reproduce voz.
+Esta ventana informa explícitamente que el reconocedor LSA todavía no está disponible. Incluye un campo de escritura manual; el botón «Confirmo» lee ese texto con la voz local, sin usar red y sin asociarlo a una seña.
+
+Para habilitar esa voz, instalá el extra con `python -m pip install -e ".[speech]"`. El idioma y la voz dependen de las voces configuradas en Windows.
 
 ## Documentación
 

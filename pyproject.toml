@@ -16,6 +16,9 @@ vision = [
   "opencv-contrib-python>=5.1,<6",
   "numpy>=1.26,<3",
 ]
+speech = [
+  "pyttsx3>=2.99,<3",
+]
 
 [project.scripts]
 lsa-vision-demo = "lsa_translator.vision.hand_landmarker_demo:main"

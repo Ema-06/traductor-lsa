@@ -26,6 +26,7 @@ class DesktopDemo:
         self._stop = threading.Event()
         self._worker: threading.Thread | None = None
         self._photo: tk.PhotoImage | None = None
+        self._speech_worker: threading.Thread | None = None
         self._build_ui()
         self.root.protocol("WM_DELETE_WINDOW", self.close)
         self.root.after(40, self._poll)
@@ -48,6 +49,15 @@ class DesktopDemo:
         ttk.Button(toolbar, text="Pausar cámara", command=self.pause).pack(side="left", padx=8)
         ttk.Label(toolbar, textvariable=self.hand_status).pack(side="right")
         ttk.Label(container, textvariable=self.status, foreground="#164e63").pack(anchor="w", pady=(8, 0))
+        ttk.Label(container, text="Salida manual (no viene de una traducción LSA):").pack(anchor="w", pady=(14, 4))
+        self.message = tk.Text(container, height=3, wrap="word")
+        self.message.pack(fill="x")
+        self.speech_button = ttk.Button(
+            container,
+            text="Confirmo: leer texto en voz alta",
+            command=self.speak_manual_text,
+        )
+        self.speech_button.pack(anchor="e", pady=(6, 0))
         ttk.Label(
             container,
             text="El video se procesa en memoria y no se guarda. Al pausar o cerrar se libera la cámara.",
@@ -138,6 +148,29 @@ class DesktopDemo:
         except Exception as error:
             self._emit(("error", str(error)))
 
+    def speak_manual_text(self) -> None:
+        if self._speech_worker is not None and self._speech_worker.is_alive():
+            return
+        text = self.message.get("1.0", "end").strip()
+        if not text:
+            self.status.set("Escribí el texto que querés decir.")
+            return
+        self.speech_button.configure(state="disabled")
+        self.status.set("Reproduciendo el texto que confirmaste…")
+        self._speech_worker = threading.Thread(
+            target=self._speech_task, args=(text,), daemon=True
+        )
+        self._speech_worker.start()
+
+    def _speech_task(self, text: str) -> None:
+        try:
+            from lsa_translator.speech.local_tts import speak_confirmed_text
+
+            speak_confirmed_text(text)
+            self._emit(("speech_done", "Voz finalizada."))
+        except Exception as error:
+            self._emit(("speech_done", f"No se pudo reproducir: {error}"))
+
     def _poll(self) -> None:
         while True:
             try:
@@ -158,6 +191,9 @@ class DesktopDemo:
             elif kind == "error":
                 self.status.set(f"No se pudo iniciar la demo: {payload}")
                 self.hand_status.set("Sin medición")
+            elif kind == "speech_done":
+                self.status.set(str(payload))
+                self.speech_button.configure(state="normal")
         self.root.after(40, self._poll)
 
     def close(self) -> None:

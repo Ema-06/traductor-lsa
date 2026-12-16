@@ -4,8 +4,9 @@
 
 ```powershell
 python -m pip install -e ".[vision]"
+python -m pip install -e ".[speech]"
 python scripts/download_hand_landmarker.py
 lsa-prototype --camera-index 1
 ```
 
-Es una demo técnica: no reconoce señas, no traduce ni emite voz.
+Es una demo técnica: no reconoce señas ni traduce. Permite escribir texto manualmente y solo lo lee en voz alta al pulsar el botón de confirmación. Usa la voz local del sistema; la disponibilidad de voz en español depende de Windows.
