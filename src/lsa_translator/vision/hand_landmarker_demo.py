@@ -39,12 +39,13 @@ def _open_camera(camera_index: int) -> cv2.VideoCapture:
     )
 
 
-def _draw_landmarks(frame, result) -> int:
-    """Draw detected hand skeletons into a BGR frame and return the hand count."""
+def _draw_landmarks(frame, result) -> list[tuple[str, int, int]]:
+    """Draw hand skeletons and return their labels and wrist coordinates."""
     height, width = frame.shape[:2]
     hands = result.hand_landmarks
     handedness = result.handedness
 
+    labels = []
     for hand_index, hand in enumerate(hands):
         points = [
             (int(landmark.x * width), int(landmark.y * height))
@@ -61,18 +62,9 @@ def _draw_landmarks(frame, result) -> int:
         if hand_index < len(handedness) and handedness[hand_index]:
             side = handedness[hand_index][0].category_name
         wrist_x, wrist_y = points[0]
-        cv2.putText(
-            frame,
-            side,
-            (wrist_x + 8, wrist_y - 8),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.55,
-            (255, 255, 255),
-            2,
-            cv2.LINE_AA,
-        )
+        labels.append((side, wrist_x, wrist_y))
 
-    return len(hands)
+    return labels
 
 
 def run_demo(camera_index: int, model_path: Path) -> None:
@@ -112,7 +104,8 @@ def run_demo(camera_index: int, model_path: Path) -> None:
                 rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
                 mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb_frame)
                 result = landmarker.detect_for_video(mp_image, timestamp_ms)
-                hand_count = _draw_landmarks(frame, result)
+                hand_labels = _draw_landmarks(frame, result)
+                hand_count = len(hand_labels)
 
                 frame_count += 1
                 now = time.perf_counter()
@@ -122,9 +115,27 @@ def run_demo(camera_index: int, model_path: Path) -> None:
                     frame_count = 0
                     fps_started = now
 
+                # Mirror the camera image for a natural preview, then draw all
+                # text on top so labels remain readable instead of mirrored.
+                preview = cv2.flip(frame, 1)
+                preview_height, preview_width = preview.shape[:2]
+                for side, wrist_x, wrist_y in hand_labels:
+                    preview_x = preview_width - 1 - wrist_x
+                    label_x = min(max(preview_x + 8, 5), preview_width - 80)
+                    cv2.putText(
+                        preview,
+                        side,
+                        (label_x, max(wrist_y - 8, 20)),
+                        cv2.FONT_HERSHEY_SIMPLEX,
+                        0.55,
+                        (255, 255, 255),
+                        2,
+                        cv2.LINE_AA,
+                    )
+
                 status = f"Manos detectadas: {hand_count}/2 | {fps:.1f} FPS"
                 cv2.putText(
-                    frame,
+                    preview,
                     status,
                     (12, 28),
                     cv2.FONT_HERSHEY_SIMPLEX,
@@ -134,9 +145,9 @@ def run_demo(camera_index: int, model_path: Path) -> None:
                     cv2.LINE_AA,
                 )
                 cv2.putText(
-                    frame,
+                    preview,
                     "Demo de landmarks, no traduce LSA | Q o ESC para salir",
-                    (12, frame.shape[0] - 14),
+                    (12, preview_height - 14),
                     cv2.FONT_HERSHEY_SIMPLEX,
                     0.5,
                     (255, 255, 255),
@@ -144,9 +155,9 @@ def run_demo(camera_index: int, model_path: Path) -> None:
                     cv2.LINE_AA,
                 )
 
-                # Mirror only the preview, not the frame sent to the model, so
-                # MediaPipe's handedness remains tied to the signer.
-                cv2.imshow(WINDOW_TITLE, cv2.flip(frame, 1))
+                # The unmirrored frame still goes to MediaPipe, preserving
+                # handedness while the preview behaves like a mirror.
+                cv2.imshow(WINDOW_TITLE, preview)
                 key = cv2.waitKey(1) & 0xFF
                 if key in (ord("q"), 27):
                     break

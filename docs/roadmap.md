@@ -16,7 +16,7 @@ Las duraciones son estimaciones, no promesas. El orden toma de la referencia com
 
 ## Primer incremento implementado
 
-La demo `lsa-vision-demo` está implementada para abrir la cámara integrada de la Lenovo, ejecutar MediaPipe Hand Landmarker con hasta dos manos, dibujar el esqueleto y mostrar FPS. El modelo se descarga localmente con checksum; modelo y video quedan fuera de Git. La primera ejecución con el dispositivo real y la medición de rendimiento siguen pendientes.
+La demo `lsa-vision-demo` abre la cámara integrada de la Lenovo con `--camera-index 1`, ejecuta MediaPipe Hand Landmarker con hasta dos manos, dibuja el esqueleto y muestra FPS. El índice 0 corresponde a la cámara virtual de Smart Connect y puede entregar imagen vacía en este equipo. El modelo se descarga localmente con checksum; modelo y video quedan fuera de Git. En una observación inicial se detectó una mano y la pantalla mostró 10.1 FPS a 640×480; falta una medición sostenida con una y dos manos en condiciones de iluminación controladas. El texto de estado ahora queda legible en la vista espejada.
 
 ## Próximo incremento recomendado
 
