@@ -8,9 +8,17 @@ version = "0.1.0"
 description = "Prototipo local para reconocimiento y traducción asistida de LSA"
 readme = "README.md"
 requires-python = ">=3.12"
-license = { text = "TBD" }
-authors = [{ name = "Comunidad del proyecto Traductor LSA" }]
 dependencies = []
+
+[project.optional-dependencies]
+vision = [
+  "mediapipe>=1.4.0,<2",
+  "opencv-contrib-python>=5.1,<6",
+  "numpy>=1.26,<3",
+]
+
+[project.scripts]
+lsa-vision-demo = "lsa_translator.vision.hand_landmarker_demo:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

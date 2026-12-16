@@ -32,11 +32,22 @@ docs/                  arquitectura, datos, evaluación y hoja de ruta
 .vscode/               ajustes recomendados del editor
 ```
 
-## Entorno
+## Primera demo: cámara y landmarks de manos
 
-El entorno objetivo del proyecto es Python 3.12 o superior, comenzando por escritorio Windows. El archivo `pyproject.toml` define el paquete pero aún no instala librerías de cámara o IA; las dependencias se incorporarán cuando implementemos el primer flujo vertical y se verifique compatibilidad en el equipo.
+Esta demo detecta hasta dos manos y dibuja sus landmarks. **No reconoce señas ni traduce LSA.** Los frames se procesan en memoria y no se guardan. Presiona `Q` o `Esc` para salir.
 
-Abrir esta carpeta en VS Code, crear el entorno virtual y activar el intérprete `.venv`. Todavía no hay una aplicación ejecutable.
+En PowerShell, desde la raíz del repositorio:
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -e ".[vision]"
+python scripts/download_hand_landmarker.py
+lsa-vision-demo
+```
+
+Si Windows usa otro índice para la cámara integrada, ejecútala con `lsa-vision-demo --camera-index 1` (o el índice detectado). La demo usa 640×480 y CPU como punto de partida; el rendimiento real se medirá en esta Lenovo.
 
 ## Documentación
 
@@ -65,8 +76,3 @@ No subir a GitHub datos personales, grabaciones, landmarks identificables, model
 ## Licencia
 
 Pendiente de acordar con las personas mantenedoras y la comunidad participante.
-
-
-
-
-

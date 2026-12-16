@@ -14,7 +14,7 @@ El repositorio separa la captura, la visión, el reconocimiento, la traducción,
 ├── src/lsa_translator/
 │   ├── app/                   composición e inicio
 │   ├── camera/                webcam y frames en memoria
-│   ├── vision/                landmarks y normalización temporal
+│   ├── vision/                landmarks, normalización y demo de cámara
 │   ├── recognition/           inferencia, confianza y abstención
 │   ├── translation/           candidato de texto español
 │   ├── speech/                TTS local con confirmación
@@ -23,4 +23,3 @@ El repositorio separa la captura, la visión, el reconocimiento, la traducción,
 ```
 
 Las decisiones de tecnología, privacidad y flujo de datos están en [architecture.md](architecture.md). La estructura se puede ajustar en cuanto el prototipo de cámara y las decisiones de producto lo requieran.
-
