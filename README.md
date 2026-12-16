@@ -55,6 +55,7 @@ Si Windows usa otro índice para la cámara integrada, ejecútala con `lsa-visio
 - [Datos y evaluación](docs/data-and-evaluation.md)
 - [Plan de desarrollo](docs/roadmap.md)
 - [Alcance MVP: conversación cotidiana](docs/mvp-scope-conversation.md)
+- [Voces y experiencias públicas para orientar el MVP](docs/community-context-review.md)
 - [Estructura del proyecto](docs/project-structure.md)
 - [Revisión de la estructura compartida](docs/reference-review.md)
 - [Contribución](CONTRIBUTING.md)
