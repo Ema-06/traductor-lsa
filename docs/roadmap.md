@@ -20,10 +20,12 @@ La demo `lsa-vision-demo` abre la cámara integrada de la Lenovo con `--camera-i
 
 ## Próximo incremento recomendado
 
-1. Probar la Lenovo y su cámara integrada con la demo; confirmar permisos de Windows si la cámara no abre.
-2. Medir FPS y estabilidad en esa computadora y ajustar resolución/backend si hace falta.
-3. Decidir con asesoría LSA si la representación requiere pose y rostro, además de manos, antes de entrenar vocabulario.
-4. Preparar el primer protocolo de vocabulario cotidiano y anotación revisada por personas signantes.
+1. Revisar los borradores de consulta a CAS y UNCuyo, confirmar presupuesto y coordinar una revisión remunerada con personas signantes de LSA. Ningún contacto se envió todavía.
+2. Validar con ellas las tres intenciones elegidas y definir cómo expresar y anotar cada una; no entrenar con las frases provisionales.
+3. Acordar qué señales corporales hacen falta y medir la cámara con encuadre e iluminación apropiados. Una lectura puntual de FPS no sustituye una medición sostenida.
+4. Cuando haya formas revisadas y permiso, reunir ejemplos autorizados, completar el manifiesto y comprobar la separación de participantes antes de entrenar.
+
+LSA64 no aporta clases para estas tres intenciones y sus fuentes públicas muestran licencias distintas; no se usa para entrenar el MVP hasta resolver la licencia y su pertinencia.
 
 ## Definición de terminado por incremento
 

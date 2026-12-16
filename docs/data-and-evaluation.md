@@ -2,11 +2,21 @@
 
 ## Fuentes existentes
 
-- **LSA64:** 3.200 videos con 64 tipos de señas aisladas, 10 participantes y cinco repeticiones por clase. Adecuado para replicar reconocimiento aislado y comparar con literatura; insuficiente para traducción libre o generalizar a toda la comunidad. La ficha pública describe el conjunto; confirmar licencia, restricciones y atribución en la fuente antes de descargar o redistribuir.
+- **LSA64:** 3.200 videos con 64 tipos de señas aisladas y diez participantes no expertos que aprendieron las señas mediante videos. El conjunto no contiene las tres intenciones elegidas (`saludo`, `no entendí`, `repetir`), así que no sirve para entrenar este MVP. La ficha del autor publica CC BY-NC-SA 4.0, mientras que una página espejo muestra CC BY-NC-ND 4.0; esta discrepancia requiere confirmación directa antes de usar o derivar datos. Véanse la [ficha del autor](https://facundoq.github.io/datasets/lsa64/) y la [página espejo de MIDUSI](https://midusi.github.io/lsa64/).
 - **LSA-T:** corpus continuo de videos de CN Sordos pareados con subtítulos en español y keypoints. La página pública describe una publicación académica de 14.880 clips/103 signantes y una descarga actual que muestra 8.459 clips. Verificar versión exacta, derechos del video original, licencia de cada archivo y validez de subtítulos antes de entrenar o publicar derivados.
 - **Señario:** recurso de referencia léxica y pedagógica; no asumir que habilita recolección masiva ni entrenamiento sin revisar permisos y hablar con quienes lo produjeron.
 
 No usar datos de ASL, LSE u otra lengua de señas como sustituto de LSA. Sirven para comparar técnicas, no para representar el vocabulario o gramática local.
+
+## Manifiesto de datos
+
+Antes de entrenar, completar una copia local de [`data/manifest.template.csv`](../data/manifest.template.csv) con `sample_id`, códigos seudónimos de participante/sesión, `split`, `intent_id`, ruta local, referencia separada de consentimiento, alcance de uso, permiso/licencia y estado de revisión LSA. `permission_or_license` debe apuntar a una licencia o registro de permiso confirmado; el validador rechaza etiquetas pendientes, permisos sin referencia, rutas fuera de la carpeta de datos, clases que falten en algún split y participantes repetidos entre splits:
+
+```powershell
+py scripts/validate_dataset_manifest.py data/manifest.csv --data-root data
+```
+
+El validador es una puerta de metadatos, no una verificación legal ni una comprobación del contenido de los consentimientos. Ningún archivo de participante se guarda en Git.
 
 ## Recolección propia
 
