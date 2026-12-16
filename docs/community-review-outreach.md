@@ -8,19 +8,41 @@
 - [Facultad de Educación de la UNCuyo](https://educacion.uncuyo.edu.ar/cursos/curso/lengua-de-senas-argentina-lsa-y-cultura-sorda2473): la oferta 2026 de LSA y cultura Sorda finalizó en octubre. La página publica `extension@fed.uncu.edu.ar` para informes; se puede preguntar por una derivación o el canal vigente para una consulta comunitaria.
 - Asociación de Sordos de Mendoza (ASM) y GILSA aparecen como referentes locales en fuentes institucionales. Confirmar un contacto vigente mediante la CAS o la Facultad antes de escribir directamente.
 
-## Mensaje modelo
+## Borrador 1: Confederación Argentina de Sordos
 
-**Asunto:** Consulta por revisión remunerada de un prototipo sobre LSA
+**Para:** `secretariadecas@gmail.com` ([contacto oficial de la CAS](https://cas.org.ar/contacto/))
 
-Hola:
+**Asunto:** Orientación para una revisión comunitaria de un prototipo de LSA
 
-Estoy desarrollando un prototipo local para explorar el reconocimiento de algunas expresiones cotidianas en LSA. Por ahora, la cámara solo detecta puntos de referencia de las manos: el sistema todavía no reconoce ni traduce señas.
+Hola, equipo de la Confederación Argentina de Sordos:
 
-Quiero consultar si sería posible coordinar una revisión con una o más personas sordas signantes de LSA sobre estas tres intenciones iniciales: saludo, no entendí y repetir. Me interesa saber si son útiles para el contexto propuesto, qué preguntas lingüísticas deberíamos resolver y qué aspectos de la cámara y la interfaz conviene considerar.
+Estoy desarrollando un prototipo local para explorar el reconocimiento de algunas expresiones cotidianas en LSA. Por ahora, la cámara solo detecta puntos de referencia de las manos; el sistema todavía no reconoce ni traduce señas. El proyecto está publicado aquí: https://github.com/Ema-06/traductor-lsa
 
-La revisión se propone como trabajo remunerado. Antes de comenzar, acordaríamos el alcance, la modalidad, los honorarios y el uso de cualquier aporte. Esta consulta no requiere grabar señas ni compartir datos personales. No publicaré nombres, imagen, citas ni materiales aportados sin autorización específica.
+Quisiera pedir orientación para encontrar una asociación o departamento de LSA vigente en Mendoza y consultar si sería posible coordinar una revisión con una o más personas Sordas signantes. Las tres intenciones iniciales son saludo, no entendí y repetir. Buscamos revisar si son útiles para el contexto propuesto, qué preguntas lingüísticas resolver y qué aspectos de la cámara y la interfaz considerar.
 
-¿Podrían indicarme si esta consulta es adecuada para su organización o derivarme al canal/persona correspondiente? También puedo compartir el alcance y la documentación del proyecto antes de coordinar.
+La revisión se propone como trabajo remunerado. Antes de coordinar, confirmaremos presupuesto, alcance, modalidad y honorarios. Esta consulta no requiere grabar señas ni compartir datos personales. No publicaré nombres, imagen, citas ni materiales aportados sin autorización específica.
+
+¿Podrían indicarme el canal adecuado para esta consulta o derivarme a la asociación/departamento correspondiente en Mendoza? Si ASM/GILSA fuera una vía apropiada, agradecería el contacto institucional vigente.
+
+Muchas gracias,
+
+[Nombre y medio de contacto]
+
+## Borrador 2: Facultad de Educación de la UNCuyo
+
+**Para:** `extension@fed.uncu.edu.ar` ([informes de cursos de LSA](https://educacion.uncuyo.edu.ar/cursos/curso/lengua-de-senas-argentina-lsa-y-cultura-sorda2473))
+
+**Asunto:** Derivación para revisión comunitaria remunerada sobre LSA
+
+Hola, equipo de Extensión:
+
+Estoy desarrollando un prototipo local para explorar el reconocimiento de algunas expresiones cotidianas en LSA. Por ahora, la cámara solo detecta puntos de referencia de las manos; el sistema todavía no reconoce ni traduce señas. El proyecto está publicado aquí: https://github.com/Ema-06/traductor-lsa
+
+Quisiera consultar si pueden orientarme hacia el área, programa o personas signantes adecuadas para solicitar una revisión remunerada en Mendoza. Las tres intenciones iniciales son saludo, no entendí y repetir. El objetivo sería revisar su pertinencia para el contexto, las preguntas lingüísticas que tenemos que resolver y los requisitos de cámara/interfaz antes de diseñar etiquetas o reunir datos.
+
+La revisión se propone como trabajo remunerado. Antes de coordinar, confirmaremos presupuesto, alcance, modalidad y honorarios. La consulta no requiere grabar señas ni compartir datos personales, y no publicaré nombres, imágenes, citas ni aportes sin autorización específica.
+
+¿Podrían derivarme al canal o equipo apropiado? También puedo compartir el alcance y la documentación antes de coordinar.
 
 Muchas gracias,
 
