@@ -52,12 +52,14 @@ Si Windows usa otro índice para la cámara integrada, ejecútala con `lsa-visio
 También está disponible una ventana de escritorio para iniciar/pausar la cámara y ver landmarks:
 
 ```powershell
-lsa-prototype --camera-index 1
+.\.venv\Scripts\python.exe -m pip install -e ".[vision,speech]"
+.\.venv\Scripts\python.exe scripts\download_holistic_landmarker.py
+.\.venv\Scripts\python.exe -m lsa_translator.app.desktop_demo --camera-index 1
 ```
 
 Esta ventana informa explícitamente que el reconocedor LSA todavía no está disponible. Incluye un campo de escritura manual; el botón «Confirmo» lee ese texto con la voz local, sin usar red y sin asociarlo a una seña.
 
-Para habilitar esa voz, instalá el extra con `python -m pip install -e ".[speech]"`. El idioma y la voz dependen de las voces configuradas en Windows.
+El idioma y la voz dependen de las voces configuradas en Windows.
 
 ## Documentación
 

@@ -37,7 +37,7 @@ class DesktopDemo:
         ttk.Label(container, text="Prototipo de visión local", font=("Segoe UI", 18, "bold")).pack(anchor="w")
         ttk.Label(
             container,
-            text="Detecta manos y muestra landmarks. Todavía no reconoce ni traduce LSA.",
+            text="Detecta landmarks de rostro, pose y manos. Todavía no reconoce ni traduce LSA.",
             wraplength=840,
         ).pack(anchor="w", pady=(4, 12))
 
@@ -95,14 +95,16 @@ class DesktopDemo:
             import mediapipe as mp
 
             if not self.model_path.is_file():
-                raise FileNotFoundError(f"Falta el modelo de landmarks: {self.model_path}")
-            options = mp.tasks.vision.HandLandmarkerOptions(
+                raise FileNotFoundError(
+                    f"Falta el modelo Holistic: {self.model_path}. "
+                    "Descargalo con python scripts/download_holistic_landmarker.py"
+                )
+            options = mp.tasks.vision.HolisticLandmarkerOptions(
                 base_options=mp.tasks.BaseOptions(model_asset_path=str(self.model_path)),
                 running_mode=mp.tasks.vision.RunningMode.VIDEO,
-                num_hands=2,
-                min_hand_detection_confidence=0.5,
-                min_hand_presence_confidence=0.5,
-                min_tracking_confidence=0.5,
+                min_face_detection_confidence=0.5,
+                min_pose_detection_confidence=0.5,
+                output_face_blendshapes=True,
             )
             camera = None
             for backend in (cv2.CAP_DSHOW, cv2.CAP_MSMF):
@@ -116,7 +118,7 @@ class DesktopDemo:
             camera.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
             camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
             try:
-                with mp.tasks.vision.HandLandmarker.create_from_options(options) as landmarker:
+                with mp.tasks.vision.HolisticLandmarker.create_from_options(options) as landmarker:
                     last_timestamp = -1
                     while not self._stop.is_set():
                         ok, frame = camera.read()
@@ -129,7 +131,12 @@ class DesktopDemo:
                             mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb), timestamp
                         )
                         height, width = frame.shape[:2]
-                        for hand in result.hand_landmarks:
+                        hands = [result.left_hand_landmarks, result.right_hand_landmarks]
+                        hand_count = 0
+                        for hand in hands:
+                            if not hand:
+                                continue
+                            hand_count += 1
                             points = [(int(point.x * width), int(point.y * height)) for point in hand]
                             for start, end in ((0,1),(1,2),(2,3),(3,4),(0,5),(5,6),(6,7),(7,8),
                                                (5,9),(9,10),(10,11),(11,12),(9,13),(13,14),(14,15),
@@ -137,11 +144,24 @@ class DesktopDemo:
                                 cv2.line(frame, points[start], points[end], (60, 220, 100), 2, cv2.LINE_AA)
                             for point in points:
                                 cv2.circle(frame, point, 4, (40, 90, 255), -1, cv2.LINE_AA)
+                        if result.pose_landmarks:
+                            pose = result.pose_landmarks
+                            pose_edges = ((11, 12), (11, 13), (13, 15), (12, 14), (14, 16),
+                                          (11, 23), (12, 24), (23, 24))
+                            pose_points = [(int(point.x * width), int(point.y * height)) for point in pose]
+                            for start, end in pose_edges:
+                                cv2.line(frame, pose_points[start], pose_points[end], (255, 180, 40), 2, cv2.LINE_AA)
+                        face_present = bool(result.face_landmarks)
                         preview = cv2.flip(frame, 1)
                         ok, encoded = cv2.imencode(".png", preview)
                         if not ok:
                             continue
-                        self._emit(("frame", (base64.b64encode(encoded).decode("ascii"), len(result.hand_landmarks))))
+                        self._emit(("frame", (
+                            base64.b64encode(encoded).decode("ascii"),
+                            face_present,
+                            bool(result.pose_landmarks),
+                            hand_count,
+                        )))
             finally:
                 camera.release()
             self._emit(("stopped", None))
@@ -178,10 +198,13 @@ class DesktopDemo:
             except queue.Empty:
                 break
             if kind == "frame":
-                encoded, hand_count = payload
+                encoded, face_present, pose_present, hand_count = payload
                 self._photo = tk.PhotoImage(data=encoded)
                 self.preview.configure(image=self._photo, text="")
-                self.hand_status.set(f"Manos detectadas: {hand_count}/2")
+                self.hand_status.set(
+                    f"Rostro: {'sí' if face_present else 'no'} · "
+                    f"pose: {'sí' if pose_present else 'no'} · manos: {hand_count}/2"
+                )
                 self.status.set("Landmarks activos · modelo de reconocimiento LSA no disponible")
             elif kind == "stopped":
                 self.status.set("Cámara detenida")
@@ -210,7 +233,7 @@ def main() -> int:
     parser.add_argument(
         "--model",
         type=Path,
-        default=Path(__file__).resolve().parents[3] / "models" / "hand_landmarker.task",
+        default=Path(__file__).resolve().parents[3] / "models" / "holistic_landmarker.task",
     )
     args = parser.parse_args()
     DesktopDemo(args.camera_index, args.model).run()

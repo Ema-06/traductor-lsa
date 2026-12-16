@@ -16,7 +16,7 @@ Las duraciones son estimaciones, no promesas. El orden toma de la referencia com
 
 ## Primer incremento implementado
 
-La demo `lsa-vision-demo` abre la cámara integrada de la Lenovo con `--camera-index 1`, ejecuta MediaPipe Hand Landmarker con hasta dos manos, dibuja el esqueleto y muestra FPS. También existe `lsa-prototype`, una ventana para iniciar/pausar cámara y visualizar landmarks sin guardar frames. Ambas indican que no reconocen LSA. El índice 0 corresponde a la cámara virtual de Smart Connect y puede entregar imagen vacía en este equipo. El modelo se descarga localmente con checksum; modelo y video quedan fuera de Git. En una observación inicial se detectó una mano y la pantalla mostró 10.1 FPS a 640×480; falta una medición sostenida con una y dos manos en condiciones de iluminación controladas.
+La demo `lsa-vision-demo` abre la cámara integrada de la Lenovo con `--camera-index 1`, ejecuta MediaPipe Hand Landmarker con hasta dos manos, dibuja el esqueleto y muestra FPS. También existe `lsa-prototype`, una ventana para iniciar/pausar cámara y visualizar rostro, pose y manos sin guardar frames; permite escribir texto manual y leerlo en voz alta al confirmar. Ambas indican que no reconocen LSA. El índice 0 corresponde a la cámara virtual de Smart Connect y puede entregar imagen vacía en este equipo. Los modelos se descargan localmente con checksum; modelos y video quedan fuera de Git. En una observación inicial se detectó una mano y la pantalla mostró 10.1 FPS a 640×480; falta una medición sostenida con una y dos manos en condiciones de iluminación controladas.
 
 ## Próximo incremento recomendado
 
