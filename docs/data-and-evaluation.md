@@ -18,6 +18,23 @@ py scripts/validate_dataset_manifest.py data/manifest.csv --data-root data
 
 El validador es una puerta de metadatos, no una verificación legal ni una comprobación del contenido de los consentimientos. Ningún archivo de participante se guarda en Git.
 
+## Extracción y baseline experimental
+
+Cuando haya videos autorizados y todas las etiquetas estén revisadas, se puede extraer un tensor temporal local con el bundle Holistic (blendshapes faciales, pose de torso/brazos y landmarks de ambas manos):
+
+```powershell
+.\.venv\Scripts\python.exe scripts\extract_landmarks_dataset.py data\manifest.csv --data-root data
+```
+
+El archivo por defecto queda en `data/processed/holistic-features-v1.npz`, carpeta excluida de Git. Aunque no contiene píxeles, conserva información corporal sensible y permanece local. Después se puede entrenar un SVC RBF experimental calibrado con `validation` y evaluado una sola vez en `test`:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[vision,training]"
+.\.venv\Scripts\python.exe scripts\train_landmark_baseline.py data\processed\holistic-features-v1.npz
+```
+
+El artefacto y el informe se guardan en `models/` (excluido de Git). Es una prueba de clasificación aislada, no un traductor; todavía requiere seleccionar un umbral de abstención a partir de resultados, revisar errores con signantes y conectarlo a la interfaz solo después de aprobar el vocabulario. No cargar archivos `joblib` de procedencia desconocida.
+
 ## Recolección propia
 
 1. Definir junto con comunidad signante un dominio acotado y propósito claro.

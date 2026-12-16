@@ -7,11 +7,13 @@ from .decoder import (
     RecognitionDecision,
     ScorePolicy,
 )
+from .model import LandmarkBaseline
 
 __all__ = [
     "AbstainingDecoder",
     "AbstentionReason",
     "Hypothesis",
+    "LandmarkBaseline",
     "RecognitionDecision",
     "ScorePolicy",
 ]

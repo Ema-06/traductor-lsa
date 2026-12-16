@@ -19,6 +19,10 @@ vision = [
 speech = [
   "pyttsx3>=2.99,<3",
 ]
+training = [
+  "scikit-learn>=1.6,<2",
+  "joblib>=1.3,<2",
+]
 
 [project.scripts]
 lsa-vision-demo = "lsa_translator.vision.hand_landmarker_demo:main"
